@@ -67,11 +67,17 @@ address { display: flex; align-items: baseline; gap: .4rem 1rem; flex-wrap: wrap
 .social a { width: 2.5rem; height: 2.5rem; display: grid; place-items: center; color: white; border: 1px solid #819d91; border-radius: 50%; }
 .social a:hover { background: #395a4a; }
 .social svg { width: 1.3rem; height: 1.3rem; fill: currentColor; }
-dialog { width: min(33rem, 100% - 2rem); border: 1px solid var(--line); border-radius: 1rem; padding: 0; color: var(--ink); }
+dialog { width: min(61rem, 100% - 2rem); max-height: calc(100dvh - 2rem); border: 1px solid var(--line); border-radius: 1rem; padding: 0; color: var(--ink); overscroll-behavior: contain; }
 dialog::backdrop { background: #152c23b8; }
-.dialog-inner { padding: 2rem; }
-.dialog-inner h2 { margin: .75rem 2rem .8rem 0; font-size: 2.3rem; }
-.dialog-inner p { color: var(--muted); }
+.dialog-inner { position: relative; padding: clamp(1.15rem, 4vw, 2rem); }
+.dialog-inner h2 { margin: .35rem 2.35rem 1.15rem 0; font-size: clamp(1.6rem, 4vw, 2.3rem); }
+.dialog-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(1.25rem, 3vw, 2rem); align-items: start; }
+.dialog-copy { color: var(--muted); }
+.dialog-copy h3 { margin: 1.15rem 0 .45rem; color: var(--ink); font-size: 1rem; }
+.dialog-copy ul { margin: 0 0 1rem; padding-inline-start: 1.18rem; }
+.dialog-copy li + li { margin-top: .45rem; }
+.dialog-copy a { color: var(--accent); }
+#project-photo { width: 100%; height: auto; border-radius: .7rem; }
 .close { position: absolute; top: .65rem; right: .65rem; width: 2.6rem; height: 2.6rem; padding: 0; font-size: 1.6rem; line-height: 1; cursor: pointer; border: 0; border-radius: .55rem; background: #e8eee5; color: var(--ink); }
 @media (max-width: 56rem) {
   .hero { gap: 2rem; }
@@ -86,6 +92,7 @@ dialog::backdrop { background: #152c23b8; }
   .hero, .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 1.3rem; }
   .hero { padding-block: 2.65rem; }
   .hero-image { max-height: 23rem; object-fit: cover; }
+  .dialog-layout { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 27rem) {
   .form-row { grid-template-columns: 1fr; gap: 0; }
