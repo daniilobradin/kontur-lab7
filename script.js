@@ -7,7 +7,7 @@ const projects = {
       "Посмотрите на колесницу над аркой Главного штаба и на изгиб фасада по обе стороны от неё.",
       "Рассмотрите зелёно-белый фасад Зимнего дворца, где находится часть экспозиции Эрмитажа."
     ],
-    photoAlt: "Александровская колонна перед полукруглым зданием Главного штаба",
+    photoAlt: "Дворцовая площадь с Александровской колонной и историческими зданиями",
     source: ["О площади на Visit Petersburg", "https://visit-petersburg.ru/route/tp-48-ansambl-tsentralnykh-ploshchadey/"]
   },
   horseman: {
@@ -50,7 +50,12 @@ for (const button of document.querySelectorAll(".project-open")) {
       item.textContent = text;
       return item;
     }));
-    projectPhoto.src = button.querySelector("img").src;
+    const cardPhoto = button.querySelector("img");
+    projectPhoto.onerror = cardPhoto.dataset.fallback ? () => {
+      projectPhoto.onerror = null;
+      projectPhoto.src = cardPhoto.dataset.fallback;
+    } : null;
+    projectPhoto.src = cardPhoto.src;
     projectPhoto.alt = project.photoAlt;
     const [label, url] = project.source;
     projectSource.textContent = label;

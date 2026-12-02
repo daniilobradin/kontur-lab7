@@ -58,8 +58,8 @@ h2 { font-size: clamp(2.1rem, 4.4vw, 3.7rem); line-height: 1.05; }
 .project-open img { width: 100%; height: auto; aspect-ratio: 900 / 650; object-fit: cover; }
 .project-label { display: grid; gap: .2rem; padding: .85rem clamp(.6rem, 2vw, 1.25rem) 1.05rem; }
 .project-label strong { font-size: clamp(1.1rem, 2vw, 1.5rem); letter-spacing: -.035em; }
-.project-label span, .credit { font-size: .875rem; color: var(--muted); }
-.credit { margin-top: 1rem; }
+.project-label span { font-size: .875rem; color: var(--muted); }
+.credits-link { display: block; font-size: .8rem; margin-top: .3rem; }
 .contact { background: #203d34; color: #fff; }
 .contact-copy p { margin-top: 1rem; max-width: 25rem; color: #d7e7db; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
